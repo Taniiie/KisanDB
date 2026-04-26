@@ -71,3 +71,9 @@ The platform relies on two Python Flask servers for advanced data processing and
 ## Usage
 
 Once all servers are running, access the web application through your browser. You can create a new farmer account, add crops to your inventory, record sales, and navigate to the Query page to interact with the AI assistant regarding your stock or current market prices.
+
+## Copyright and License
+
+&copy; 2026 Taniiie. All Rights Reserved.
+
+This project and its contents are the property of the author. You may not reproduce, distribute, or commercially exploit the content without express written permission.
