@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KisanDB
+
+KisanDB is a comprehensive digital platform designed to empower farmers by providing tools to manage their crop inventory, track sales, and make data-driven decisions. The platform integrates artificial intelligence to offer accurate price predictions and live market (Mandi) prices directly from official government sources.
+
+## Screenshots
+
+![Dashboard Overview](img/image.png)
+
+![Inventory Management](img/image%20copy.png)
+
+![AI Query Interface](img/image%20copy%202.png)
+
+## Key Features
+
+- **Inventory Management**: Farmers can easily add, update, and monitor their crop stock in real-time.
+- **Sales Tracking**: Record sales transactions, calculate profits, and view visual analytics of monthly earnings.
+- **Live Mandi Prices**: Integration with the data.gov.in API to provide real-time agricultural commodity prices across different states and districts in India.
+- **AI Price Prediction**: Machine learning models trained on historical data to forecast future crop prices and suggest the best time to sell.
+- **Smart Query Assistant**: An AI-powered voice and text interface that allows farmers to ask questions about their stock or market prices in natural language.
+- **Bilingual Interface**: Full support for both English and Hindi languages to ensure accessibility for all users.
+- **Secure Authentication**: Robust user registration and login system with JWT-based session management.
+
+## Technology Stack
+
+The application is built using a modern, scalable architecture:
+
+- **Frontend**: Next.js (App Router), React, Tailwind CSS, Framer Motion, Chart.js
+- **Primary Backend**: Node.js Next.js API Routes
+- **Database**: MongoDB Atlas with Mongoose ODM
+- **Machine Learning Services**: Python, Flask, Pandas, Scikit-learn
+- **External APIs**: data.gov.in (Agmarknet), Groq (LLM for natural language processing)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Node.js (v18 or higher)
+- Python (v3.8 or higher)
+- MongoDB Atlas account
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 1. Main Web Application Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Clone the repository and navigate to the project directory.
+2. Install the Node.js dependencies:
+   ```bash
+   npm install
+   ```
+3. Configure the environment variables by updating or creating the `.env.local` file in the root directory. You will need your MongoDB connection string and API keys.
+4. Start the Next.js development server:
+   ```bash
+   npm run dev
+   ```
+   The application will be available at http://localhost:3000.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 2. Python Machine Learning Services Setup
 
-## Learn More
+The platform relies on two Python Flask servers for advanced data processing and live market integrations.
 
-To learn more about Next.js, take a look at the following resources:
+1. Ensure you have the proper virtual environment activated (e.g., `venv_fresh`).
+2. Start the Price Prediction API server:
+   ```bash
+   python ml/step3_api_server.py
+   ```
+   This server will run on http://localhost:5000.
+3. Start the Live Mandi Price API server:
+   ```bash
+   python ml/mandi_live.py
+   ```
+   This server will run on http://localhost:5001.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Usage
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Once all servers are running, access the web application through your browser. You can create a new farmer account, add crops to your inventory, record sales, and navigate to the Query page to interact with the AI assistant regarding your stock or current market prices.
